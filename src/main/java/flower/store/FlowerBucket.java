@@ -8,7 +8,7 @@ import lombok.Data;
 public class FlowerBucket {
     private List<FlowerPack> flowerPacks;
 
-    public FlowerBucket() {
+    public FlowerBucket() { 
         
         this.flowerPacks = new ArrayList<>();
     }
@@ -17,8 +17,7 @@ public class FlowerBucket {
     }
     public double getPrice() {
         return flowerPacks.stream()
-        .mapToDouble(pack-> pack.getPrice()) // intermidiate opperation we can add other after that
-        .sum();  // final operation we cannot add 
+        .mapToDouble(pack-> pack.getPrice())
+        .sum();
     }
-    // метод сьорч ми хочемо знайти чи існують у флавер бакеті троянди
 }

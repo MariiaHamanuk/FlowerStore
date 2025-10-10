@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,14 +18,13 @@ public class Flower {
     private double price;
     @Getter
     private FlowerType flowerType;
-
     public String getColor() {
         return color.toString();
     }
-    public Flower(Flower other){
-        this.color = other.color; //якщо ми працюємо тут з таким самим класом але тут нам навіть не потрібні гетери і сетери
+    public Flower(Flower other) {
+        this.color = other.color;
         this.flowerType = other.flowerType;
         this.price = other.price;
-        this.sepalLength = other.sepalLength;// все що тут є є мютебл тому нам не треба було робити діп копію
+        this.sepalLength = other.sepalLength;
     }
 }
