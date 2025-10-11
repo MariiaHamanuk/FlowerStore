@@ -5,17 +5,19 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FlowerBucketPriceTest {
-    private final double FIRST_SEPAL = 23.32;
-    private final double SECOND_SEPAL = 14.5;
-    private final double FIRST_PRICE = 20.00;
-    private final double SECOND_PRICE = 12.5;
-    private final double THIRD_PRICE = 0.00;
+    private static final double FIRSTSEPAL = 23.32;
+    private static final double SECONDSEPAL = 14.5;
+    private static final double FIRSTPRICE = 20.00;
+    private static final double SECONDPRICE = 12.5;
+    private static final double THIRDPRICE = 0.00;
 
-    private final int FIRST_QUANTITY = 8;
-    private final double PRICE_PER_FLOWER = 15.5;
-    private final int QUANTITY = 10;
-    private final double TOTAL = 155.0;
-    private final double SEPAL = 43.5;
+    private static final int FIRSTQUANTITY = 8;
+    private static final double PRICEPERFLOWER = 15.5;
+    private static final int QUANTITY = 10;
+    private static final double TOTAL = 155.0;
+    private static final double SEPAL = 43.5;
+    private static final double EXPECTED = 300.0;
+
     private FlowerBucket flowerBucket;
     @BeforeEach
     public void setUp() {
@@ -23,15 +25,16 @@ public class FlowerBucketPriceTest {
     }
 
     @Test
-    public void getPrice_ShouldReturnZero_ForEmptyBucket() {
+    public void getPriceForEmptyBucket() {
         double actualPrice = flowerBucket.getPrice();
 
-        assertEquals(THIRD_PRICE, actualPrice);
+        assertEquals(THIRDPRICE, actualPrice);
     }
 
     @Test
-    public void getPrice_ShouldReturnCorrectPrice_ForSinglePack() {
-        Flower flower = new Flower(SEPAL, FlowerColor.RED, PRICE_PER_FLOWER, FlowerType.ROSE);
+    public void getPriceForSinglePack() {
+        Flower flower = new Flower(SEPAL, 
+        FlowerColor.RED, PRICEPERFLOWER, FlowerType.ROSE);
         FlowerPack flowerPack = new FlowerPack(flower, QUANTITY);
         flowerBucket.add(flowerPack);
 
@@ -41,22 +44,23 @@ public class FlowerBucketPriceTest {
     }
 
     @Test
-    public void getPrice_ShouldReturnCorrectSum_ForMultipleDifferentPacks() {
+    public void getPriceForMultipleDifferentPacks() {
 
-        Flower rose = new Flower(FIRST_SEPAL, FlowerColor.RED, FIRST_PRICE, FlowerType.ROSE);
+        Flower rose = new Flower(FIRSTSEPAL,
+        FlowerColor.RED, FIRSTPRICE, FlowerType.ROSE);
         FlowerPack rosePack = new FlowerPack(rose, QUANTITY);
 
-        Flower tulip = new Flower(SECOND_SEPAL, FlowerColor.WHITE, SECOND_PRICE, FlowerType.TULIP);
-        FlowerPack tulipPack = new FlowerPack(tulip, FIRST_QUANTITY);
+        Flower tulip = new Flower(SECONDSEPAL,
+        FlowerColor.WHITE, SECONDPRICE, FlowerType.TULIP);
+        FlowerPack tulipPack = new FlowerPack(tulip, FIRSTQUANTITY);
 
         flowerBucket.add(rosePack);
         flowerBucket.add(tulipPack);
         
-        double expectedTotalPrice = 300.0;
 
         double actualPrice = flowerBucket.getPrice();
 
-        assertEquals(expectedTotalPrice, actualPrice);
+        assertEquals(EXPECTED, actualPrice);
     }
 
 }
