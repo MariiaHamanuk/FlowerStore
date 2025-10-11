@@ -29,7 +29,9 @@ public class Main {
         System.out.println(flowerBucket.getPrice());
 
         flower.setPrice(1);
-
+        Store store = new Store();
+ 
         System.out.println(flowerBucket.getPrice());
+        System.out.println(flower.getColor());
     }
 }

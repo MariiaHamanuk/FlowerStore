@@ -13,7 +13,10 @@ public enum FlowerColor {
     FlowerColor(String stringRepresentation) {
         this.stringRepresentation = stringRepresentation;
     }
-
+    // FlowerColor(String hexCode) {
+    //     this.hexCode = hexCode;
+    // }
+    
     @Override
     public String toString() {
         return stringRepresentation;

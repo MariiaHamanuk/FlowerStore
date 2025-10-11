@@ -1,0 +1,17 @@
+package flower.store;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
+@Getter
+public class FilterSpec {
+    private FlowerColor color;
+    private FlowerType flowerType;
+    private Double minPrice;
+    private Double maxPrice;
+    private Double sepalLength;
+
+    // Конструктор за замовчуванням
+    public FilterSpec() {}
+}

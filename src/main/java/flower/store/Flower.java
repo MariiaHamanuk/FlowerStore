@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Setter
-public class Flower {
+public class Flower implements Product {
     @Getter
     private double sepalLength;
     private FlowerColor color;
@@ -26,5 +26,9 @@ public class Flower {
         this.flowerType = other.flowerType;
         this.price = other.price;
         this.sepalLength = other.sepalLength;
+    }
+    @Override
+    public boolean matches(FlowerSpec spec) {
+        return spec.matches(this);
     }
 }
