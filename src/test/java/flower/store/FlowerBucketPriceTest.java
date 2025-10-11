@@ -2,7 +2,7 @@ package flower.store;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Assertions;
 
 public class FlowerBucketPriceTest {
     private static final double FIRSTSEPAL = 23.32;
@@ -28,7 +28,7 @@ public class FlowerBucketPriceTest {
     public void getPriceForEmptyBucket() {
         double actualPrice = flowerBucket.getPrice();
 
-        assertEquals(THIRDPRICE, actualPrice);
+        Assertions.assertEquals(THIRDPRICE, actualPrice);
     }
 
     @Test
@@ -40,7 +40,7 @@ public class FlowerBucketPriceTest {
 
         double actualPrice = flowerBucket.getPrice();
 
-        assertEquals(TOTAL, actualPrice);
+        Assertions.assertEquals(TOTAL, actualPrice);
     }
 
     @Test
@@ -60,7 +60,7 @@ public class FlowerBucketPriceTest {
 
         double actualPrice = flowerBucket.getPrice();
 
-        assertEquals(EXPECTED, actualPrice);
+        Assertions.assertEquals(EXPECTED, actualPrice);
     }
 
 }
