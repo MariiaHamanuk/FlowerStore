@@ -14,10 +14,12 @@ public class FlowerSpec {
     }
 
     public boolean matches(Flower flower) {
-        if (this.flowerType != null && flower.getFlowerType() != this.flowerType) {
+        if (this.flowerType != null 
+        && flower.getFlowerType() != this.flowerType) {
             return false;
         }
-        if (this.color != null && flower.getColor() != this.color.toString()) {
+        if (this.color != null && flower.getColor() 
+        != this.color.toString()) {
             return false;
         }
         return true;

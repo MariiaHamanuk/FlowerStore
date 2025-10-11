@@ -32,7 +32,7 @@ public class FlowerPackTest {
 
     @Test
     public void testSetAmount() {
-        flowerPack.setQuantity((int) vall);
+        flowerPack.setAmount((int) vall);
         double expectedPrice = vall * vall;
         Assertions.assertEquals(expectedPrice, flowerPack.getPrice(),
          delta,

@@ -4,21 +4,23 @@ import lombok.Data;
 
 @Data
 public class FlowerPack implements Product {
-    private Flower flower;
-    private int quantity;
+    private Flower f;
+    private int amount;
+    public FlowerPack(Flower fsecond, int quantity) {
+        this.f = new Flower(fsecond);
+        this.amount = quantity;
+    }
     public double getPrice() {
-        return flower.getPrice() * quantity;
+        return f.getPrice() * amount;
     }
-    public void setFlower(Flower flower) {
-        this.flower = new Flower(flower);
+    public void setFlower(Flower fsecond) {
+        this.f = new Flower(fsecond);
     }
-    public FlowerPack(Flower flower, int quantity) {
-        this.flower = new Flower(flower);
-        this.quantity = quantity;
-    }
+
     
     @Override
     public boolean matches(FlowerSpec spec) {
-        return spec.matches(this.getFlower());
+        return spec.matches(this.getF());
     }
+
 }

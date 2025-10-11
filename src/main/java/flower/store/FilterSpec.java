@@ -12,6 +12,5 @@ public class FilterSpec {
     private Double maxPrice;
     private Double sepalLength;
 
-    // Конструктор за замовчуванням
-    public FilterSpec() {}
+    public FilterSpec() { }
 }

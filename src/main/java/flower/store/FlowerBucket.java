@@ -1,7 +1,6 @@
 package flower.store;
 import java.util.List;
 import java.util.ArrayList;
-// import FlowerPack;
 import lombok.Data;
 
 @Data
@@ -12,7 +11,7 @@ public class FlowerBucket implements Product {
         
         this.flowerPacks = new ArrayList<>();
     }
-    public void addFlowerPack(FlowerPack flowerPack){
+    public void addFlowerPack(FlowerPack flowerPack) {
         flowerPacks.add(flowerPack);
     }
     public double getPrice() {

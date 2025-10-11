@@ -1,35 +1,27 @@
 package flower.store;
-// import FlowerPack;
-
-// public class Main {
-//     Flower f1 = new Flower();
-//     f1.setFlower(FlowerType.ROSE);
-
-//     FlowerPack fp = new FlowerPack();
-//     fp.setFlower(f1);
-//     FlowerBucket flowerBucket = new FlowerBucket();
-//     flowerBucket.addFlowerPack(flowerPack);
-    
-// }
 public class Main {
+    private static final int PRICE = 1;
+    private static final int DEFAULT_PRICES = 100;
+    private static final int SEPAL_LENGTH = 100;
+    private static final int DEFAULT_AMOUNT = 11;
+
     public static void main(String[] args) {
         Flower flower = new Flower();
         flower.setColor(FlowerColor.RED);
-        flower.setSepalLength(10);
-        flower.setPrice(100);
+        flower.setSepalLength(SEPAL_LENGTH);
+        flower.setPrice(DEFAULT_PRICES);
         flower.setFlowerType(FlowerType.ROSE);
 
-        FlowerPack flowerPack = new FlowerPack(flower, 11);
+        FlowerPack flowerPack = new FlowerPack(flower, DEFAULT_AMOUNT);
         flowerPack.setFlower(flower);
-        flowerPack.setQuantity(11);
+        flowerPack.setAmount(DEFAULT_AMOUNT);
 
         FlowerBucket flowerBucket = new FlowerBucket();
         flowerBucket.addFlowerPack(flowerPack);
 
         System.out.println(flowerBucket.getPrice());
 
-        flower.setPrice(1);
-        Store store = new Store();
+        flower.setPrice(PRICE);
  
         System.out.println(flowerBucket.getPrice());
         System.out.println(flower.getColor());
